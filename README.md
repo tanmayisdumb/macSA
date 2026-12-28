@@ -1,8 +1,8 @@
 # macSA
 
 **GTA San Andreas, native on Apple Silicon.** A build that renders directly through
-**Metal**, runs sharp at native **Retina** and ultrawide resolutions, supports modern game
-controllers, and turns on macOS **Game Mode** automatically. One command turns your own copy
+**Metal**, runs sharp at native **Retina** and ultrawide resolutions, and turns on macOS
+**Game Mode** automatically. One command turns your own copy
 of the original game — Steam, retail disc, Wine/CrossOver wrapper, or files from an old PC —
 into a ready-to-play `Grand Theft Auto San Andreas.app`. No administrator password, Homebrew,
 or Xcode needed.
@@ -101,7 +101,7 @@ The goal of `macSA` is a faithful, flawless native Mac experience: authentic gam
 
 ### 🎮 Modern Input & Camera Controls
 - **Inverted Mouse Look by default**: `bInvertMouseY = 1` starts enabled out of the box, matching modern third-person camera conventions.
-- **Native Game Controllers**: Built-in support for PlayStation DualSense / DualShock 4, Xbox Wireless, Nintendo Switch Pro Controller, and MFi gamepads via Apple's native `GameController.framework`.
+- **Game Controllers (Not Yet Supported)**: The underlying `SaifRuntime` currently handles keyboard and mouse input only — native gamepad / `Joypad` support is tracked upstream at [`saif-runtime/saif-runtime#1`](https://github.com/saif-runtime/saif-runtime/issues/1). (As a temporary workaround, keep the game on Mouse + Keyboard and map controller inputs to keys with a tool like Enjoyable or Joystick Mapper.)
 - **Mouse Capture**: In fullscreen, the mouse cursor remains captured inside the window, preventing accidental clicks outside the game or triggering the macOS Dock.
 
 ### 🛠️ Automatic Executable Compatibility Patching
@@ -110,7 +110,7 @@ The goal of `macSA` is a faithful, flawless native Mac experience: authentic gam
 - Automatically patches the hardcoded resolution search routine at `0x746362` inside `gta_sa.exe` so the binary natively targets 2560x1600.
 
 ### 🍎 macOS Integration
-- **Game Mode Automatic Activation**: Tagged with official game metadata (`LSApplicationCategoryType: public.app-category.games`). macOS automatically enables **Game Mode** in fullscreen, prioritizing CPU and GPU cores and doubling Bluetooth sampling rates for wireless controllers.
+- **Game Mode Automatic Activation**: Tagged with official game metadata (`LSApplicationCategoryType: public.app-category.games`). macOS automatically enables **Game Mode** in fullscreen, prioritizing CPU and GPU cores.
 - **Self-contained bundle**: All game files are baked into `Contents/Resources/GameData/`. Moving the `.app` moves the entire game without leaving scattered dependencies.
 - **Spaces & Mission Control Friendly**: Transitions smoothly into native macOS fullscreen spaces with seamless `Cmd+Tab` app switching.
 
